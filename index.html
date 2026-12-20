@@ -459,7 +459,8 @@ footer>.hexlayer.hl-fm{display:block;position:absolute;left:0;top:auto;bottom:0;
 .app-shell{overflow-x:clip!important}
 .about-grid .hex-frame{visibility:hidden!important}
 .hero-pin{position:relative}
-.hero-stage{position:sticky;top:var(--navh,0px);z-index:5}
+.hero-stage{position:sticky;top:var(--navh,0px);z-index:5;pointer-events:none}
+.hero-stage .hero{pointer-events:auto}
 .hero-pin.np .hero-stage{position:relative;height:auto!important}
 .hero .hero-inner{z-index:3;animation:none!important}
 .fly{position:absolute;left:0;top:0;width:0;height:0;z-index:2;pointer-events:none;display:none}
@@ -2629,10 +2630,10 @@ Alternatively, you are also eligible for the same reward by signing up for Hibah
     document.documentElement.style.setProperty("--navh",navH+"px");
     var sh=Math.max(vh,hero.offsetHeight); P=Math.round(vh*0.9);
     if(reduce){ pin.classList.add("np"); pin.style.height="auto"; stage.style.height="auto"; }
-    else{ stage.style.height=sh+"px"; pin.style.height=(sh+P)+"px"; }
+    else{ stage.style.height=sh+"px"; pin.style.height=(sh+P+Math.round(vh*.5))+"px"; pin.style.marginBottom=-(sh-hero.offsetHeight)+"px"; }
   }
   function setIn(t){   // text and hexagon decoration pop up
-    var tp=reduce?1:clamp((t-.3*P)/(.5*P));
+    var tp=reduce?1:clamp((t-.5*P)/(.45*P));
     for(var i=0;i<kids.length;i++){ var q=ease(clamp((tp-i*.13)/.55)); kids[i].style.opacity=q; kids[i].style.transform="translateY("+((1-q)*42)+"px)"; }
     var d=ease(clamp(tp*1.3)); for(var j=0;j<decor.length;j++) decor[j].style.opacity=d;
     inner.style.pointerEvents=tp>.5?"auto":"none";
