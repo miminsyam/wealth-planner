@@ -2627,7 +2627,7 @@ Alternatively, you are also eligible for the same reward by signing up for Hibah
   function layout(){
     navH=nav?nav.offsetHeight:0; vw=document.documentElement.clientWidth; vh=innerHeight-navH;
     document.documentElement.style.setProperty("--navh",navH+"px");
-    var sh=Math.max(vh,hero.offsetHeight); P=Math.round(vh*0.9);
+    var sh=Math.max(vh,hero.offsetHeight); P=Math.round(vh*(vw<760?0.48:0.9));
     if(reduce){ pin.classList.add("np"); pin.style.height="auto"; stage.style.height="auto"; }
     else{ stage.style.height=sh+"px"; pin.style.height=(sh+P)+"px"; }
   }
